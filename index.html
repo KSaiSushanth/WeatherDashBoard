@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium Weather Dashboard - Get real-time weather updates with beautiful design">
+  <title>Weather Dashboard - Real-time Weather Updates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="dark">
+  <div class="bg-particles" id="particles"></div>
+  <div class="container">
+    <header class="header">
+      <h1>
+        <span>🌤️</span>
+        Weather Dashboard
+      </h1>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        🌙
+      </button>
+    </header>
+
+    <!-- Search Section -->
+    <section class="search-section">
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Search for a city..." aria-label="City search input">
+        <button onclick="getWeather()" aria-label="Search weather">
+          🔍 Search
+        </button>
+      </div>
+      <button class="location-btn" onclick="getLocationWeather()" aria-label="Use current location">
+        📍 Use My Location
+      </button>
+    </section>
+
+    <!-- Error Message -->
+    <div class="error-message" id="errorMessage">
+      <strong>⚠️ Oops!</strong> <span id="errorText"></span>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <!-- Main Weather Display -->
+    <section class="main-weather hidden" id="mainWeather">
+      <div class="weather-header">
+        <div class="location-info">
+          <h2 id="cityName">Loading...</h2>
+          <p id="currentDate">Loading...</p>
+        </div>
+        <img id="weatherIconMain" class="weather-icon-main" src="" alt="Weather icon">
+      </div>
+
+      <div class="temperature-display">
+        <span class="temp-main" id="tempMain">--</span>
+        <span class="temp-unit">°C</span>
+      </div>
+
+      <p class="weather-description" id="weatherDesc">Loading...</p>
+
+      <div class="weather-details-grid">
+        <div class="detail-item">
+          <span class="detail-label">🌡️ Feels Like</span>
+          <span class="detail-value" id="feelsLike">--°C</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">💧 Humidity</span>
+          <span class="detail-value" id="humidity">--%</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">💨 Wind Speed</span>
+          <span class="detail-value" id="windSpeed">-- m/s</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">🧭 Pressure</span>
+          <span class="detail-value" id="pressure">-- hPa</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">👁️ Visibility</span>
+          <span class="detail-value" id="visibility">-- km</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">☁️ Cloudiness</span>
+          <span class="detail-value" id="cloudiness">--%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5-Day Forecast -->
+    <section class="forecast-section hidden" id="forecastSection">
+      <h3>📅 5-Day Forecast</h3>
+      <div class="forecast-grid" id="forecastGrid">
+        <!-- Forecast cards will be inserted here by JavaScript -->
+      </div>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
